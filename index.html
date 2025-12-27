@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pit Tico Sanduicheria - Cardápio Digital</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍔</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Configuração Personalizada Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF6B35',
+                            dark: '#2C3E50',
+                            light: '#ECF0F1',
+                            green: '#25D366',
+                            red: '#e74c3c'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animações Personalizadas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .category-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+        .category-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .category-scroll::-webkit-scrollbar-thumb {
+            background: #FF6B35;
+            border-radius: 4px;
+        }
+
+        .btn-press:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Estilo para input focado */
+        .input-focus:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-brand-dark antialiased pb-24">
+
+    <!-- Navbar Fixa -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fas fa-hamburger text-3xl text-brand-orange animate-float"></i>
+                    <span class="text-xl md:text-2xl font-display font-bold text-brand-dark">Pit Tico</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-brand-orange font-medium transition">Início</a>
+                    <a href="#cardapio" class="text-gray-600 hover:text-brand-orange font-medium transition">Cardápio</a>
+                    <a href="#location" class="text-gray-600 hover:text-brand-orange font-medium transition">Localização</a>
+                </div>
+
+                <button onclick="scrollToCart()" class="relative bg-brand-orange/10 hover:bg-brand-orange/20 p-2 rounded-full transition md:hidden">
+                    <i class="fas fa-shopping-bag text-brand-orange text-xl"></i>
+                    <span id="cart-count-badge" class="absolute -top-1 -right-1 bg-brand-red text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-[60vh] min-h-[400px] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-brand-dark/90"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-10">
+            <img src="https://media.bio.site/sites/9D7904EA-0259-45D7-A22C-8322C065B5EB/GqQJUfHksNG3Km9Sm2Ya8c.png" 
+                 alt="Pit Tico Sanduicheria Logo" 
+                 class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white shadow-2xl mx-auto mb-6 animate-float object-cover bg-white">
+            
+            <h1 class="font-display text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                Pit Tico Sanduicheria
+            </h1>
+            <p class="text-gray-200 text-base md:text-lg mb-8 max-w-2xl mx-auto font-light">
+                Escolha seus itens abaixo e peça direto no WhatsApp!
+            </p>
+            
+            <a href="#cardapio" 
+               class="bg-brand-green hover:bg-green-600 text-white px-8 py-3 rounded-full text-lg font-bold transition-all shadow-lg flex items-center justify-center gap-2 inline-flex animate-bounce-slow">
+                <i class="fas fa-arrow-down"></i>
+                Ver Cardápio
+            </a>
+        </div>
+    </section>
+
+    <!-- Menu de Categorias (Sticky) -->
+    <div class="sticky top-16 md:top-20 z-40 bg-white shadow-md border-b border-gray-200 py-4 overflow-x-auto category-scroll">
+        <div class="max-w-7xl mx-auto px-4 flex gap-3 min-w-max" id="category-filters">
+            <!-- Gerado via JS -->
+        </div>
+    </div>
+
+    <!-- Área do Cardápio -->
+    <section id="cardapio" class="py-8 bg-slate-50 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="menu-container" class="space-y-10">
+                <!-- Items injetados aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section id="location" class="bg-white py-10 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold text-brand-dark mb-4">📍 Onde Estamos</h3>
+            <p class="text-gray-600 mb-6">Avenida Bernardo Sayão, 2078 - Quadra 3, Lote 16<br>Goiânia - GO</p>
+            <div class="w-full h-48 rounded-xl overflow-hidden shadow-lg bg-gray-200">
+                 <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.7935899263657!2d-49.23401812392681!3d-16.689105983813936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ef39348506bff%3A0x9727512f919705c7!2sPit%20Tico%20Sanduicheria!5e0!3m2!1spt-BR!2sbr!4v1737852100000!5m2!1spt-BR!2sbr"
+                    class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <p class="text-gray-400 text-sm mt-8">&copy; 2025 Pit Tico Sanduicheria.</p>
+        </div>
+    </section>
+
+    <!-- Barra de Carrinho Flutuante -->
+    <div id="cart-bar" class="fixed bottom-0 left-0 w-full bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.1)] transform translate-y-full transition-transform duration-300 z-50 border-t border-gray-100 p-4 pb-6 md:pb-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-orange/10 p-3 rounded-full">
+                        <i class="fas fa-shopping-basket text-brand-orange text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Total do Pedido</p>
+                        <p id="cart-total" class="text-2xl font-bold text-brand-dark">R$ 0,00</p>
+                    </div>
+                </div>
+                <button onclick="toggleCartDetails()" class="text-brand-orange text-sm font-semibold underline md:hidden">
+                    Ver detalhes
+                </button>
+            </div>
+
+            <!-- Lista detalhada (Mobile) -->
+            <div id="cart-details-mobile" class="hidden w-full bg-gray-50 p-3 rounded-lg max-h-40 overflow-y-auto text-sm border border-gray-200 md:hidden">
+                <ul id="cart-items-list-mobile" class="space-y-2"></ul>
+            </div>
+
+            <!-- Botão que agora abre o modal -->
+            <button onclick="openCheckoutModal()" class="w-full md:w-auto bg-brand-green hover:bg-green-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-green-200 transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                <span>Finalizar Pedido</span>
+                <i class="fas fa-check-circle text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE CHECKOUT -->
+    <div id="checkout-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity opacity-0" id="modal-overlay" onclick="closeCheckoutModal()"></div>
+        
+        <!-- Conteúdo do Modal -->
+        <div class="absolute bottom-0 md:top-1/2 md:left-1/2 md:bottom-auto transform md:-translate-x-1/2 md:-translate-y-1/2 w-full md:w-[500px] bg-white rounded-t-3xl md:rounded-2xl shadow-2xl transition-transform translate-y-full md:translate-y-10 opacity-0 flex flex-col max-h-[90vh]" id="modal-content">
+            
+            <!-- Header do Modal -->
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-display font-bold text-brand-dark">Finalizar Pedido</h3>
+                <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-gray-600 bg-gray-100 w-8 h-8 rounded-full flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Corpo do Modal com Scroll -->
+            <div class="p-6 overflow-y-auto space-y-4">
+                
+                <!-- Dados Pessoais -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Seu Nome</label>
+                    <input type="text" id="input-name" placeholder="Ex: João Silva" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl input-focus transition">
+                </div>
+
+                <!-- Endereço -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-brand-dark text-sm uppercase tracking-wide mt-2 flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-brand-orange"></i> Endereço de Entrega
+                    </h4>
+                    
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="col-span-2">
+                            <label class="text-xs text-gray-500">Rua/Avenida</label>
+                            <input type="text" id="input-street" placeholder="Nome da rua" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl input-focus transition">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-500">Número</label>
+                            <input type="text" id="input-number" placeholder="123" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl input-focus transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-gray-500">Bairro</label>
+                        <input type="text" id="input-neighborhood" placeholder="Seu bairro" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl input-focus transition">
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-gray-500">Complemento / Referência (Opcional)</label>
+                        <input type="text" id="input-complement" placeholder="Ex: Ao lado da padaria" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl input-focus transition">
+                    </div>
+                </div>
+
+                <!-- Pagamento -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-brand-dark text-sm uppercase tracking-wide mt-2 flex items-center gap-2">
+                        <i class="fas fa-wallet text-brand-orange"></i> Forma de Pagamento
+                    </h4>
+                    
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Pix" class="peer hidden" checked>
+                            <div class="p-3 border border-gray-200 rounded-xl text-center peer-checked:border-brand-orange peer-checked:bg-orange-50 transition hover:bg-gray-50 h-full flex flex-col justify-center items-center gap-1">
+                                <i class="fas fa-qrcode text-brand-dark"></i>
+                                <span class="text-sm font-medium">Pix</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Cartão" class="peer hidden">
+                            <div class="p-3 border border-gray-200 rounded-xl text-center peer-checked:border-brand-orange peer-checked:bg-orange-50 transition hover:bg-gray-50 h-full flex flex-col justify-center items-center gap-1">
+                                <i class="fas fa-credit-card text-brand-dark"></i>
+                                <span class="text-sm font-medium">Cartão</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Dinheiro" class="peer hidden" onchange="toggleChangeInput()">
+                            <div class="p-3 border border-gray-200 rounded-xl text-center peer-checked:border-brand-orange peer-checked:bg-orange-50 transition hover:bg-gray-50 h-full flex flex-col justify-center items-center gap-1">
+                                <i class="fas fa-money-bill-wave text-brand-dark"></i>
+                                <span class="text-sm font-medium">Dinheiro</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="change-container" class="hidden animate-pop">
+                        <label class="text-xs text-gray-500">Troco para quanto?</label>
+                        <input type="text" id="input-change" placeholder="Ex: 50,00" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl input-focus transition">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer do Modal -->
+            <div class="p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl md:rounded-b-2xl rounded-t-none">
+                <button onclick="sendToWhatsApp()" class="w-full bg-brand-green hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-green-200 transition-all transform active:scale-95 flex items-center justify-center gap-2 text-lg">
+                    <span>Enviar Pedido</span>
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                </button>
+                <p class="text-center text-xs text-gray-400 mt-3">
+                    <i class="fas fa-lock"></i> Seus dados ficam salvos apenas no seu celular.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Principal -->
+    <script>
+        // --- DADOS DO CARDÁPIO (Sem Emojis nos Títulos) ---
+        const menuData = [
+            {
+                id: 'bovinos',
+                name: 'Hambúrguer Bovino',
+                items: [
+                    { id: 1, name: 'X Salada Simples', desc: 'Hambúrguer, Mussarela, Salada', price: 20.00 },
+                    { id: 2, name: 'X Salada Especial', desc: 'Hambúrguer, Mussarela, Ovo, Salada', price: 23.00 },
+                    { id: 3, name: 'X Bacon Simples', desc: 'Hambúrguer, Mussarela, Bacon, Salada', price: 22.00 },
+                    { id: 4, name: 'X Bacon Especial', desc: 'Hambúrguer, Mussarela, Bacon, Ovo, Salada', price: 25.00 },
+                    { id: 5, name: 'X Rango Simples', desc: 'Hambúrguer, Mussarela, Bacon, Presunto, Salada', price: 26.00 },
+                    { id: 6, name: 'X Rango Especial', desc: 'Hambúrguer, Mussarela, Bacon, Ovo, Presunto, Salada', price: 29.00 },
+                    { id: 7, name: 'XD House', desc: 'Hambúrguer, Mussarela, Ovo, Presunto, Salsicha, Salada', price: 30.00 },
+                    { id: 8, name: 'X Tudo', desc: 'Hambúrguer, Mussarela, Ovo, Bacon, Presunto, Salsicha, Salada', price: 34.00, popular: true },
+                    { id: 9, name: 'Mônica Simples', desc: 'Hambúrguer, Mussarela, Salsicha, Salada', price: 23.00 },
+                    { id: 10, name: 'Mônica Especial', desc: 'Hambúrguer, Mussarela, Salsicha, Ovo, Salada', price: 26.00 },
+                    { id: 11, name: 'Gêmeos Simples', desc: '2 Hambúrgueres, 2 Mussarelas, Salada', price: 28.00 },
+                    { id: 12, name: 'Gêmeos Especial', desc: '2 Hambúrgueres, 2 Mussarelas, Ovo, Salada', price: 31.00 },
+                    { id: 13, name: 'X Tico (Monstro)', desc: '2 Hambúrgueres, 2 Mussarelas, Bacon, Ovo, Salsicha, Presunto, Salada', price: 45.00 }
+                ]
+            },
+            {
+                id: 'frango',
+                name: 'Sanduíches de Frango',
+                items: [
+                    { id: 14, name: 'Frango Simples', desc: 'Frango, Mussarela, Salada', price: 22.00 },
+                    { id: 15, name: 'Frango Especial', desc: 'Frango, Mussarela, Ovo, Salada', price: 25.00 },
+                    { id: 16, name: 'Frango Bacon Simples', desc: 'Frango, Mussarela, Bacon, Salada', price: 26.00 },
+                    { id: 17, name: 'Frango Bacon Especial', desc: 'Frango, Mussarela, Bacon, Ovo, Salada', price: 29.00 },
+                    { id: 18, name: 'Frango Tudo', desc: 'Frango, Mussarela, Bacon, Ovo, Salsicha, Presunto, Salada', price: 37.00 }
+                ]
+            },
+            {
+                id: 'file',
+                name: 'Filé Bovino',
+                items: [
+                    { id: 19, name: 'Filé Simples', desc: 'Filé, Mussarela, Salada', price: 26.00 },
+                    { id: 20, name: 'Filé Especial', desc: 'Filé, Mussarela, Ovo, Salada', price: 29.00 },
+                    { id: 21, name: 'Filé Bacon Simples', desc: 'Filé, Mussarela, Bacon, Salada', price: 30.00 },
+                    { id: 22, name: 'Filé Bacon Especial', desc: 'Filé, Mussarela, Bacon, Ovo, Salada', price: 33.00 },
+                    { id: 23, name: 'Filé Tudo', desc: 'Filé, Mussarela, Ovo, Bacon, Salsicha, Presunto, Salada', price: 43.00 }
+                ]
+            },
+            {
+                id: 'picanha',
+                name: 'Picanha',
+                items: [
+                    { id: 24, name: 'Picanha Simples', desc: 'Picanha, Mussarela, Salada', price: 26.00 },
+                    { id: 25, name: 'Picanha Especial', desc: 'Picanha, Mussarela, Ovo, Salada', price: 29.00 },
+                    { id: 26, name: 'Picanha Bacon Simples', desc: 'Picanha, Mussarela, Bacon, Salada', price: 30.00 },
+                    { id: 27, name: 'Picanha Bacon Especial', desc: 'Picanha, Mussarela, Bacon, Ovo, Salada', price: 33.00 },
+                    { id: 28, name: 'Picanha Tudo', desc: 'Picanha, Mussarela, Bacon, Ovo, Salsicha, Presunto, Salada', price: 43.00, popular: true }
+                ]
+            },
+            {
+                id: 'lombo',
+                name: 'Lombo Suíno',
+                items: [
+                    { id: 29, name: 'Lombo Simples', desc: 'Lombo, Mussarela, Salada', price: 22.00 },
+                    { id: 30, name: 'Lombo Especial', desc: 'Lombo, Mussarela, Ovo, Salada', price: 25.00 },
+                    { id: 31, name: 'Lombo Bacon Simples', desc: 'Lombo, Mussarela, Bacon, Salada', price: 26.00 },
+                    { id: 32, name: 'Lombo Especial', desc: 'Lombo, Mussarela, Bacon, Ovo, Salada', price: 29.00 },
+                    { id: 33, name: 'Lombo Tudo', desc: 'Lombo, Mussarela, Ovo, Bacon, Salsicha, Presunto, Salada', price: 37.00 }
+                ]
+            },
+            {
+                id: 'tradicionais',
+                name: 'Tradicionais',
+                items: [
+                    { id: 34, name: 'Americano Simples', desc: 'Presunto, Mussarela, Salada', price: 17.00 },
+                    { id: 35, name: 'Americano Especial', desc: 'Presunto, Mussarela, Ovo, Salada', price: 20.00 },
+                    { id: 36, name: 'Misto Quente', desc: 'Pão de Forma, Presunto, Mussarela', price: 17.00 },
+                    { id: 37, name: 'Bauru', desc: 'Pão de Forma, Presunto, Mussarela, Tomate', price: 17.00 }
+                ]
+            },
+            {
+                id: 'bebidas',
+                name: 'Bebidas',
+                items: [
+                    { id: 38, name: 'Refrigerante Lata', desc: '350ml (Coca, Guaraná...)', price: 8.00 },
+                    { id: 39, name: 'Refrigerante 600ml', desc: 'Coca, Guaraná...', price: 10.00 },
+                    { id: 40, name: 'Refrigerante 1L', desc: 'Diversos sabores', price: 12.00 },
+                    { id: 41, name: 'Refrigerante 1.5L', desc: 'Diversos sabores', price: 15.00 },
+                    { id: 42, name: 'Água com Gás', desc: '500ml', price: 5.00 },
+                    { id: 43, name: 'Água sem Gás', desc: '500ml', price: 4.00 },
+                    { id: 44, name: 'Cerveja Long Neck', desc: 'Heineken, Budweiser...', price: 13.00 }
+                ]
+            }
+        ];
+
+        // Estado do Carrinho
+        let cart = {};
+
+        // --- RENDERIZAÇÃO ---
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const filtersContainer = document.getElementById('category-filters');
+            
+            // Gerar Filtros (Cards/Pills de Texto Limpo)
+            filtersContainer.innerHTML = menuData.map((cat, index) => `
+                <a href="#cat-${cat.id}" class="px-5 py-2 rounded-xl whitespace-nowrap font-medium text-sm transition-all border border-transparent ${index === 0 ? 'bg-brand-dark text-white shadow-md' : 'bg-white text-gray-600 border-gray-100 hover:border-brand-orange hover:text-brand-orange'}">
+                    ${cat.name}
+                </a>
+            `).join('');
+
+            // Gerar Itens
+            container.innerHTML = menuData.map(cat => `
+                <div id="cat-${cat.id}" class="scroll-mt-32">
+                    <div class="flex items-center gap-3 mb-6">
+                        <h2 class="text-2xl font-display font-bold text-brand-dark">${cat.name}</h2>
+                        <div class="h-1 flex-grow bg-gray-100 rounded-full"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${cat.items.map(item => `
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 relative group">
+                                ${item.popular ? '<span class="absolute -top-3 -right-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full shadow-md animate-pulse">MAIS PEDIDO</span>' : ''}
+                                
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-lg text-brand-dark pr-8">${item.name}</h3>
+                                    <span class="font-bold text-brand-orange text-lg">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+                                </div>
+                                
+                                <p class="text-gray-500 text-sm mb-4 h-10 line-clamp-2 leading-tight">${item.desc}</p>
+                                
+                                <div class="flex items-center justify-between mt-auto">
+                                    <div class="flex items-center bg-gray-50 rounded-lg p-1 border border-gray-200">
+                                        <button onclick="updateCart(${item.id}, -1, '${item.name}', ${item.price})" class="w-8 h-8 flex items-center justify-center text-brand-red font-bold hover:bg-white rounded-md transition btn-press">
+                                            <i class="fas fa-minus text-xs"></i>
+                                        </button>
+                                        <span id="qty-${item.id}" class="w-8 text-center font-bold text-brand-dark text-sm">0</span>
+                                        <button onclick="updateCart(${item.id}, 1, '${item.name}', ${item.price})" class="w-8 h-8 flex items-center justify-center text-brand-green font-bold hover:bg-white rounded-md transition btn-press">
+                                            <i class="fas fa-plus text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <button onclick="updateCart(${item.id}, 1, '${item.name}', ${item.price})" class="bg-brand-orange text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-orange-600 transition btn-press group-hover:scale-110">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- LÓGICA DO CARRINHO ---
+        function updateCart(id, change, name, price) {
+            if (!cart[id]) cart[id] = { qty: 0, name: name, price: price };
+            cart[id].qty += change;
+            if (cart[id].qty <= 0) {
+                delete cart[id];
+                document.getElementById(`qty-${id}`).innerText = '0';
+            } else {
+                document.getElementById(`qty-${id}`).innerText = cart[id].qty;
+            }
+            updateFloatingBar();
+        }
+
+        function updateFloatingBar() {
+            const bar = document.getElementById('cart-bar');
+            const totalEl = document.getElementById('cart-total');
+            const badge = document.getElementById('cart-count-badge');
+            
+            let total = 0;
+            let count = 0;
+            let itemsHtml = '';
+
+            for (const key in cart) {
+                const item = cart[key];
+                total += item.price * item.qty;
+                count += item.qty;
+                itemsHtml += `<li class="flex justify-between border-b border-gray-200 last:border-0 py-1 text-gray-700"><span>${item.qty}x ${item.name}</span> <span>R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</span></li>`;
+            }
+
+            document.getElementById('cart-items-list-mobile').innerHTML = itemsHtml;
+
+            if (count > 0) {
+                bar.classList.remove('translate-y-full');
+                totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+                badge.innerText = count;
+                badge.classList.remove('hidden');
+                badge.classList.remove('animate-pop');
+                void badge.offsetWidth;
+                badge.classList.add('animate-pop');
+            } else {
+                bar.classList.add('translate-y-full');
+                badge.classList.add('hidden');
+                document.getElementById('cart-details-mobile').classList.add('hidden');
+            }
+        }
+
+        function toggleCartDetails() {
+            document.getElementById('cart-details-mobile').classList.toggle('hidden');
+        }
+
+        function scrollToCart() {
+            if (Object.keys(cart).length > 0) {
+                const bar = document.getElementById('cart-bar');
+                bar.classList.add('animate-bounce');
+                setTimeout(() => bar.classList.remove('animate-bounce'), 1000);
+            } else {
+                window.location.href = '#cardapio';
+            }
+        }
+
+        // --- LÓGICA DO MODAL E WHATSAPP ---
+
+        function openCheckoutModal() {
+            if (Object.keys(cart).length === 0) return alert('Seu carrinho está vazio!');
+            
+            // Carregar dados salvos
+            loadUserData();
+            
+            const modal = document.getElementById('checkout-modal');
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+
+            modal.classList.remove('hidden');
+            // Animação de entrada
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                content.classList.remove('translate-y-full', 'opacity-0');
+                if(window.innerWidth >= 768) {
+                     content.classList.remove('md:translate-y-10');
+                }
+            }, 10);
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+
+            overlay.classList.add('opacity-0');
+            content.classList.add('translate-y-full', 'opacity-0');
+            if(window.innerWidth >= 768) {
+                content.classList.add('md:translate-y-10');
+            }
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function toggleChangeInput() {
+            const changeInput = document.getElementById('change-container');
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            if (paymentMethod === 'Dinheiro') {
+                changeInput.classList.remove('hidden');
+            } else {
+                changeInput.classList.add('hidden');
+            }
+        }
+
+        function saveUserData() {
+            const data = {
+                name: document.getElementById('input-name').value,
+                street: document.getElementById('input-street').value,
+                number: document.getElementById('input-number').value,
+                neighborhood: document.getElementById('input-neighborhood').value,
+                complement: document.getElementById('input-complement').value,
+                payment: document.querySelector('input[name="payment"]:checked').value
+            };
+            localStorage.setItem('pitTicoUserData', JSON.stringify(data));
+        }
+
+        function loadUserData() {
+            const saved = localStorage.getItem('pitTicoUserData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('input-name').value = data.name || '';
+                document.getElementById('input-street').value = data.street || '';
+                document.getElementById('input-number').value = data.number || '';
+                document.getElementById('input-neighborhood').value = data.neighborhood || '';
+                document.getElementById('input-complement').value = data.complement || '';
+                
+                // Selecionar radio de pagamento
+                const radios = document.getElementsByName('payment');
+                for(let r of radios) {
+                    if(r.value === data.payment) r.checked = true;
+                }
+                toggleChangeInput();
+            }
+        }
+
+        function sendToWhatsApp() {
+            // Validação simples
+            const name = document.getElementById('input-name').value;
+            const street = document.getElementById('input-street').value;
+            const number = document.getElementById('input-number').value;
+            const neighborhood = document.getElementById('input-neighborhood').value;
+            
+            if (!name || !street || !number || !neighborhood) {
+                alert('Por favor, preencha nome e endereço completo.');
+                return;
+            }
+
+            // Salvar dados
+            saveUserData();
+
+            const phone = "556282141689";
+            const complement = document.getElementById('input-complement').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            const change = document.getElementById('input-change').value;
+
+            let message = `*NOVO PEDIDO - PIT TICO* 🍔\n`;
+            message += `------------------------------\n`;
+            message += `👤 *Cliente:* ${name}\n`;
+            message += `------------------------------\n\n`;
+            
+            let total = 0;
+            for (const key in cart) {
+                const item = cart[key];
+                const subtotal = item.price * item.qty;
+                message += `▪️ ${item.qty}x ${item.name}\n   R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
+                total += subtotal;
+            }
+
+            message += `\n------------------------------\n`;
+            message += `💰 *TOTAL: R$ ${total.toFixed(2).replace('.', ',')}*\n`;
+            message += `------------------------------\n\n`;
+            
+            message += `📍 *ENTREGA:*\n`;
+            message += `${street}, ${number} - ${neighborhood}\n`;
+            if(complement) message += `Ref: ${complement}\n`;
+            
+            message += `\n💳 *PAGAMENTO:*\n`;
+            message += `${payment}`;
+            if(payment === 'Dinheiro' && change) {
+                message += ` (Troco para: ${change})`;
+            }
+
+            const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            closeCheckoutModal();
+        }
+
+        // --- INICIALIZAÇÃO ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-lg');
+                } else {
+                    nav.classList.remove('shadow-lg');
+                }
+            });
+
+            // Adicionar Listener para radio buttons de pagamento
+            const paymentRadios = document.getElementsByName('payment');
+            for(let radio of paymentRadios) {
+                radio.addEventListener('change', toggleChangeInput);
+            }
+        });
+    </script>
+</body>
+</html>
